@@ -13,4 +13,4 @@ npm ci
 npm run dev
 ```
 
-How it works: [docs/design.md](docs/design.md). Why it is like that, with measurements: [docs/decisions.md](docs/decisions.md).
+Pictures: [docs/screenshots](docs/screenshots/README.md). How it works: [docs/design.md](docs/design.md). Why it is like that, with measurements: [docs/decisions.md](docs/decisions.md).
