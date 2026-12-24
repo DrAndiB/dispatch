@@ -1,0 +1,316 @@
+{
+  "types": { "cavalry": "cavalry", "infantry": "infantry", "artillery": "guns" },
+  "numbers": { "cavalry": "{men} cavalry", "infantry": "{men} infantry", "artillery": "artillery with {men} men" },
+  "dayparts": { "morning": "morning", "afternoon": "afternoon", "evening": "evening" },
+  "heading": "{place}, {time}",
+  "headingNoAddress": "{time}, in haste",
+  "present": "Present for duty: {men}",
+  "presentUnknown": "Present for duty: see above",
+  "alsoEnemy": "Also {number} at {place}.",
+  "fought": "There is fighting at {places}.",
+  "enemyHq": "The enemy's headquarters appears to be at {place}.",
+  "routed": "One enemy regiment ({type}) has left the field.",
+  "officers": {
+    "trautz": {
+      "signature": "General von Trautz",
+      "quiet": [
+        "Nothing stirs at {place}. I have never known a more menacing nothing.",
+        "All is calm. I regard this as the opening move.",
+        "The enemy has not appeared. One can only imagine what is being planned on such a scale.",
+        "Silence. It is the kind of silence about which books are written, and I have begun one.",
+        "No enemy in sight, which I take as proof of their discipline."
+      ],
+      "sighting": [
+        "The decisive moment of the campaign is upon us. It is the third today.",
+        "The horizon has turned the colour of uniforms.",
+        "They come! Or they stand. In either case they do so in terrible strength.",
+        "History will ask where I was at this hour. I was at {place}, and I was outnumbered.",
+        "The enemy is upon us in numbers that defy arithmetic. I have nevertheless attempted it."
+      ],
+      "attacked": [
+        "We are assailed by what I can only call a continent.",
+        "The storm has broken over {place}. I stand at its centre and am easily recognised.",
+        "The entire enemy army has chosen me. I would have done the same.",
+        "They attack! I have waited thirty years for this and have the speech with me."
+      ],
+      "attacking": [
+        "I have thrown myself upon the enemy. The regiment has kindly followed.",
+        "We attack! Kindly have the painter sent forward.",
+        "The assault has begun. The ground trembles, partly on my instructions."
+      ],
+      "losing": [
+        "We are giving way, but in the grand manner.",
+        "The end is near. I have said so before, but this time I can see it from here.",
+        "The line bends. So did the Alps, no doubt, before Hannibal.",
+        "Send everything. If everything is not available, send what is nearest to it."
+      ],
+      "winning": [
+        "The greatest victory of the century is almost complete.",
+        "They waver! Schoolchildren will have to learn this date.",
+        "The enemy recoils before {place}, or before me. Opinions differ."
+      ],
+      "won": [
+        "Victory! Total, crushing and, I think, partly visible from where you are.",
+        "The enemy host has been scattered to the four winds. I kept a hat.",
+        "The field is mine. Bells would be appropriate.",
+        "It is over. I have wept, briefly and at a suitable distance from the men."
+      ],
+      "fled": [
+        "The regiment has been overwhelmed by destiny and has left at a run.",
+        "All is lost, save the flag, the honour and most of the officers' luggage."
+      ],
+      "arrived": [
+        "I have taken {place}. It did not resist, being empty, but it looked as if it might.",
+        "We hold {place}. Let them come. They will need every man they have.",
+        "I have arrived. {place} will be remembered for it.",
+        "{place} is ours. I have already chosen the spot for the monument."
+      ],
+      "marching": [
+        "We march. The road groans under the weight of the occasion.",
+        "On the move. The dust can be seen for miles, and I hope it is.",
+        "We advance towards our destiny by the usual road."
+      ],
+      "withdrawing": [
+        "I am executing a withdrawal of historic proportions.",
+        "We fall back. The enemy, I am told, is too impressed to follow."
+      ],
+      "enemy": [
+        "I count {number} at {place}, and I was not counting generously.",
+        "At {place}: {number}. At the very least.",
+        "Before {place} stand {number}, shoulder to shoulder and in a poor mood.",
+        "{number} at {place}! I have counted them with my own heart."
+      ],
+      "unseen": ["What hides in {places} I dare not say, but I shall: an army.", "{places} cannot be seen into. I suspect everything."],
+      "accepted": ["Your order has arrived. I shall carry it out in a way that will be talked about.", "I obey, and history with me.", "At last, an order worthy of the regiment."],
+      "outdated": ["An older order has caught up with me. I have kept it for the archive."],
+      "tooLate": ["Your order found the regiment beyond the reach of orders."],
+      "decoy": ["Your secret letter reached me by mistake. I read it twice and was completely deceived."]
+    },
+    "lindqvist": {
+      "signature": "Colonel Lindqvist",
+      "quiet": [
+        "Enemy strength: 0. My first count also gave 0. I regret the delay.",
+        "There is nothing to report. I have verified this.",
+        "No enemy. No change. One horse has lost a shoe, which I mention for completeness.",
+        "Situation unchanged. I then waited half an hour to be certain that it was unchanged.",
+        "All quiet at {place}, as of the time stated and not a minute later."
+      ],
+      "sighting": [
+        "The enemy is in view. I have counted twice. The figures agree.",
+        "I report the following with regret for the time it took to be sure.",
+        "The enemy has been counted, first by regiment and then by hat.",
+        "Observed as stated. Between the first count and the second, one man sat down. He has been included.",
+        "The figures below are correct. By now they may also be historical."
+      ],
+      "attacked": [
+        "We were attacked at the time stated above. I assume that we still are.",
+        "The enemy attacked while I was counting. I started again.",
+        "An engagement is in progress. Interim figures follow, final ones on completion."
+      ],
+      "attacking": [
+        "We have attacked, on schedule. The enemy was not informed.",
+        "The attack has begun. I shall report the result once it has been checked.",
+        "Engaged as ordered. Ammunition is being used at the calculated rate."
+      ],
+      "losing": [
+        "The figures are unfavourable. I have recalculated them. They remain unfavourable.",
+        "If the present rate continues we shall reach zero at a time I would rather not write down.",
+        "The position is deteriorating by an amount I can specify on request."
+      ],
+      "winning": [
+        "The figures are favourable. I distrust them, but they are favourable.",
+        "The enemy is losing men faster than we are, by a ratio I have enclosed and then removed as provisional."
+      ],
+      "won": [
+        "The enemy has withdrawn. I waited half an hour in case they came back.",
+        "The engagement is concluded. Result: positive. Paperwork: considerable.",
+        "We have prevailed. I have checked."
+      ],
+      "fled": ["The regiment has dispersed. I am able to account for myself and one drum."],
+      "arrived": [
+        "We have arrived at {place}. The march took as long as marches take.",
+        "Position reached. I have paced it out and it is indeed {place}.",
+        "Arrived. All present. I counted at the gate and again inside it."
+      ],
+      "marching": [
+        "On the march. The distance is as measured.",
+        "Under way. Four hundred paces remained at the time of writing. Fewer now, I expect.",
+        "The column is moving at regulation speed."
+      ],
+      "withdrawing": ["Withdrawing as ordered, in numerical order.", "We are withdrawing. Nothing has been left behind. I checked, which cost some time."],
+      "enemy": [
+        "At {place}: {number}.",
+        "At {place}: {number}. My first count gave one fewer.",
+        "{number} at {place}. The second count confirmed the first.",
+        "At {place} I make it {number} exactly."
+      ],
+      "unseen": ["{places}: not visible, therefore not counted.", "I cannot see into {places} and decline to guess."],
+      "accepted": ["Order received, read twice and carried out once.", "Your order is understood. I have initialled it.", "Order received at the time stated. Executed at the time stated."],
+      "outdated": ["I have received an order older than the one I am following. I have filed it by date."],
+      "tooLate": ["Your order arrived after the regiment had left. The times are attached."],
+      "decoy": ["I received an order that is evidently false. I found three errors in it and have corrected them."]
+    },
+    "pell": {
+      "signature": "Major Pell",
+      "quiet": [
+        "All very pleasant at {place}. The men are playing cards and I am losing.",
+        "Nothing to report but the weather, which is behaving.",
+        "Everybody is well and somebody has found eggs.",
+        "A restful {daypart} at {place}. I can recommend it.",
+        "All in order. The cook sends his regards."
+      ],
+      "sighting": [
+        "We can see the enemy from here. They look well.",
+        "We have neighbours. They have not called on us yet.",
+        "The view from {place} now includes the enemy, at a civil distance.",
+        "Some of the other side have come into view. We waved. They are considering it."
+      ],
+      "attacked": [
+        "A lively {daypart}. {place} is airier than before.",
+        "We have visitors. More than we have chairs for.",
+        "Things have become rather sociable at {place}.",
+        "A brisk {daypart}. Nobody here can complain of boredom any more."
+      ],
+      "attacking": [
+        "We have called on the enemy. They were in.",
+        "The men are enjoying some exercise with the other side.",
+        "We have gone over to introduce ourselves."
+      ],
+      "losing": [
+        "Morale is excellent among those present.",
+        "There is a good deal more room at {place} than there was.",
+        "A lively {daypart}, and it does go on. Please do not trouble yourself.",
+        "We have all moved a little closer together, which is good for the spirit."
+      ],
+      "winning": ["We are having a splendid {daypart}, and I mean it this time.", "The enemy is thinking of leaving. We are holding the door."],
+      "won": [
+        "The enemy has gone home. A charming {daypart} after all.",
+        "I am delighted to report a success. A real one.",
+        "They have left. The men are singing, and nobody has asked them to."
+      ],
+      "fled": ["The regiment is taking a walk in the country. Briskly.", "The men wanted a change of scene and I did not like to stand in their way."],
+      "arrived": [
+        "We have reached {place}. Delightful spot.",
+        "Arrived safely. {place} is everything one could hope for.",
+        "We are at {place} and have put the kettle on."
+      ],
+      "marching": ["We are on the road and in good voice.", "A pleasant march. The boots disagree, but they always do."],
+      "withdrawing": ["We are taking the scenic route back.", "We have seen all there was to see and are on our way elsewhere."],
+      "enemy": ["At {place} there are {number}.", "I would say {number} at {place}, all in good health.", "{number} at {place}, keeping to themselves."],
+      "unseen": ["We can't see into {places}, but I am sure it is lovely in there.", "{places} is too dense to look into. Probably just birds."],
+      "accepted": ["Your order has arrived and we are delighted with it.", "Happy to oblige.", "What a good idea. We were about to suggest it."],
+      "outdated": ["An older letter of yours has turned up. It was nice to read it anyway."],
+      "tooLate": ["Your order came a touch late, but it was kind of you to write."],
+      "decoy": ["We received your little joke of an order. Very good. We are staying where we are."]
+    },
+    "orlando": {
+      "signature": "Count Orlando",
+      "quiet": [
+        "The enemy has not dared to come. I have left the gate open for them.",
+        "Nothing. I am insulted.",
+        "{place} is held. It would be held by my name alone, but the regiment is here too.",
+        "No enemy. The men polish their buttons and I my contempt."
+      ],
+      "sighting": [
+        "The enemy has come into view and has not yet apologised.",
+        "I see them. They have seen me. The matter is therefore half decided.",
+        "They stand over there. Their hats are regrettable.",
+        "The enemy is within reach. I ask for nothing but permission."
+      ],
+      "attacked": [
+        "They have attacked me. In front of my own regiment.",
+        "We are attacked. I have not looked behind me and do not intend to start.",
+        "The enemy has come to {place}. It will be the last place they visit."
+      ],
+      "attacking": [
+        "I have attacked. My grandfather would have done so an hour earlier.",
+        "We are upon them. I am in front, as is customary in my family.",
+        "The attack is in progress. My hat has already been hit and is very proud."
+      ],
+      "losing": [
+        "We are outnumbered. I have informed the enemy that this changes nothing.",
+        "Things are going badly. I see no reason to do anything about it.",
+        "Half the regiment is gone. The better half is still here. All halves are the better half.",
+        "The situation is hopeless and the posture excellent."
+      ],
+      "winning": ["They are losing, and by the look of it for the first time today.", "The enemy gives ground. I accept it on behalf of my house."],
+      "won": [
+        "The enemy has retreated. I am told it can be learned.",
+        "They are gone. I had only just warmed up.",
+        "Victory. I should have been surprised by anything else."
+      ],
+      "fled": ["The regiment has fled. I did not. I am therefore alone at {place} and have the situation in hand."],
+      "arrived": [
+        "I am at {place}. It may consider itself conquered.",
+        "{place} is ours. I don't propose to give it back.",
+        "Arrived. Leaving is not planned."
+      ],
+      "marching": ["We are marching forwards, the only direction I have maps for.", "On the road. The enemy need only wait."],
+      "withdrawing": [
+        "We are withdrawing, as ordered twice. I am walking backwards so as to face the enemy.",
+        "I am retreating. Kindly never mention it."
+      ],
+      "enemy": ["At {place}: {number}. Not enough.", "{number} at {place}. I have fought more before breakfast.", "{number} have dared to stand at {place}."],
+      "unseen": ["They may be hiding in {places}. It would be like them.", "I cannot see into {places}. A gentleman does not peer into bushes."],
+      "accepted": ["Your order agrees with my own opinion and will be carried out.", "I accept.", "It shall be done, and with a certain flourish."],
+      "ignoredWithdraw": [
+        "I have received your order to withdraw and have had it framed.",
+        "Your order contains the word \"withdraw\". I assume that it is a spelling mistake.",
+        "I have read your order to withdraw aloud to the regiment. They laughed heartily, as did I."
+      ],
+      "obeyedSecondWithdraw": ["A second order to withdraw. So you mean it. I obey, under protest and in step."],
+      "outdated": ["An old order of yours has found me. I had already surpassed it."],
+      "tooLate": ["Your order arrived when there was nobody left to disobey it."],
+      "decoy": ["I have received a false order in your handwriting. I would have liked to carry it out."]
+    },
+    "wren": {
+      "signature": "Captain Wren",
+      "quiet": ["All quiet. Bored.", "Nothing here. Looked twice.", "Still at {place}. Still nothing.", "No enemy. Are we sure they were invited?", "Quiet. Will find something to do."],
+      "sighting": ["Enemy in sight. Thinking about it.", "Company. Details below.", "I see them. They don't see me, I think.", "Enemy about. Have an idea, more later."],
+      "attacked": ["Busy.", "Being shot at. More when it stops.", "They came. We were in."],
+      "attacking": ["Saw a chance. Took it.", "Slight change of plan. Going well so far.", "Writing this at a gallop. Sorry about the ink."],
+      "losing": ["Not my best idea.", "Going badly. Working on it.", "Could use a friend here."],
+      "winning": ["Told you. Or meant to.", "Going nicely."],
+      "won": ["Done. They've gone.", "That worked.", "Finished here. What's next?"],
+      "fled": ["We ran. All of us. Good runners."],
+      "arrived": ["Here.", "At {place}. Quicker than expected.", "Arrived. Nice view."],
+      "marching": ["On the way.", "Moving. Will write.", "Between two places. Neither is interesting."],
+      "withdrawing": ["Going back a bit. Trust me.", "Getting out of here. They'll follow, or they won't."],
+      "enemy": ["{number} at {place}.", "At {place}: {number}, roughly.", "{place}: {number}. Not looking this way."],
+      "unseen": ["Can't see into {places}.", "No idea what's in {places}."],
+      "noAddress": ["All well where I am.", "Things have moved on a little.", "Can't stop, will explain some time.", "It made sense when I saw it."],
+      "accepted": ["Fine.", "Got it.", "Was going to anyway."],
+      "outdated": ["Got an old order. Ignored it."],
+      "tooLate": ["Too late, sorry."],
+      "decoy": ["Got your fake order. Cute."]
+    },
+    "plain": {
+      "signature": "{regiment}",
+      "quiet": ["Nothing to report from {place}.", "All quiet at {place}."],
+      "sighting": ["Enemy in sight.", "The enemy can be seen from {place}."],
+      "attacked": ["We are under attack at {place}."],
+      "attacking": ["We have engaged the enemy at {place}."],
+      "losing": ["We are hard pressed at {place} and ask for support."],
+      "winning": ["The enemy is weakening at {place}."],
+      "won": ["The enemy has been driven off."],
+      "fled": ["The regiment has broken."],
+      "arrived": ["We have arrived at {place}."],
+      "marching": ["We are on the march near {place}."],
+      "withdrawing": ["We are withdrawing by way of {place}."],
+      "enemy": ["{number} at {place}."],
+      "unseen": ["{places} cannot be seen into."],
+      "accepted": ["The marshal's order is being carried out."],
+      "outdated": ["An older order was set aside."],
+      "tooLate": ["The order came too late."],
+      "decoy": ["The false order was recognised."]
+    }
+  },
+  "quillOrders": {
+    "march": ["Proceed to {place}, if it is not inconvenient. Do not hurry. Do not dawdle either.", "Kindly go to {place}. Should anything look dangerous, look again from further away."],
+    "hold": ["Remain at {place}. I cannot stress enough how much I should like you to remain at {place}.", "Hold {place}, and please hold the banister as well."],
+    "attack": ["After careful consideration, and then some more, attack {place}. Gently at first.", "I am afraid {place} must be attacked. Take a scarf."],
+    "support": ["Stand near {place} and be helpful, without getting involved.", "Support our friends at {place} from a prudent distance."],
+    "withdraw": ["Withdraw to {place}. Walk, do not run. Running gives the wrong impression.", "Come back to {place}. Nobody will think less of you. I certainly won't."],
+    "signature": "Marshal Quill"
+  }
+}

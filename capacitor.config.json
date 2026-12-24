@@ -1,0 +1,13 @@
+{
+  "appId": "lu.andreasbraun.dispatch",
+  "appName": "Dispatch",
+  "webDir": "dist",
+  "backgroundColor": "#e9dfc8",
+  "android": {
+    "backgroundColor": "#e9dfc8",
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": true
+  },
+  "plugins": { "SystemBars": { "hidden": true, "style": "LIGHT" } }
+}
