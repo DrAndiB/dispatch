@@ -53,8 +53,12 @@ const ENEMY_STARTS: PlaceId[][] = [
   ['fairground', 'cabbage', 'hangman', 'glassworks', 'abbey'],
   ['deerpark', 'fairground', 'crowwood', 'cabbage', 'gallows'],
 ];
+/** A fixed line-up instead of a dealt one, for the guided first battle. */
+export interface Cast { side: Side; officer: OfficerId; type: UnitType; men: number; at: PlaceId }
 const TYPES: UnitType[] = ['infantry', 'infantry', 'cavalry', 'cavalry', 'artillery'];
 export const PHASE1_OFFICERS: OfficerId[] = ['trautz', 'lindqvist', 'pell', 'orlando', 'wren'];
+
+const fledCount = (t: Truth, side: Side): number => t.units.filter((u) => u.side === side && u.fled).length;
 
 const truths = new WeakMap<Battle, Truth>();
 /** Only for the all-seeing computer player and for tests. The interface must not import this. */
@@ -76,7 +80,7 @@ export class Battle {
   #riderCount = 0;
   #guns: Record<Side, Set<Direction>> = { blue: new Set(), red: new Set() };
 
-  constructor(seed: string, enemy: Commander, balance: Balance = NORMAL) {
+  constructor(seed: string, enemy: Commander, balance: Balance = NORMAL, cast?: Cast[]) {
     this.seed = seed;
     this.balance = balance;
     this.#enemy = enemy;
@@ -84,20 +88,23 @@ export class Battle {
     const rng = new Rng(seed + '/setup');
     const officers = rng.shuffle(PHASE1_OFFICERS);
     const units: TUnit[] = [];
-    for (const side of ['blue', 'red'] as const) {
+    const add = (id: UnitId, side: Side, officer: OfficerId, type: UnitType, men: number, at: PlaceId): void => {
+      units.push({
+        id, side, officer, type, menAtDawn: men, men, morale: 90, at, to: null, done: 0, task: { kind: 'hold', target: at },
+        orderedAt: -1, heldTicks: 6, fightTicks: 0, opened: false, odds: 1, lastFightTick: -9, wonAt: -99, fled: false,
+        ownRiderHome: true, withdrawalsIgnored: 0, onOwnAccount: false, told: new Set(), topicCount: {}, letters: 0, arrivedAt: 0, routedFoes: [],
+      });
+    };
+    if (cast) for (const c of cast) add(`${c.side === 'blue' ? 'b' : 'r'}${units.filter((u) => u.side === c.side).length + 1}`, c.side, c.officer, c.type, c.men, c.at);
+    else for (const side of ['blue', 'red'] as const) {
       const places = rng.pick(side === 'blue' ? PLAYER_STARTS : ENEMY_STARTS);
       const types = rng.shuffle(TYPES);
       const factors = types.map(() => rng.range(1 - balance.menSpread, 1 + balance.menSpread));
       const worth = (f: number[]): number => f.reduce((s, x, i) => s + x * balance.men[types[i]!] * balance.worth[types[i]!], 0);
       const level = worth(types.map(() => 1)) / worth(factors);
       types.forEach((type, i) => {
-        const men = Math.round(balance.men[type] * factors[i]! * level);
-        units.push({
-          id: `${side === 'blue' ? 'b' : 'r'}${i + 1}`, side, officer: side === 'blue' && !balance.plainOfficers?.includes(officers[i]!) ? officers[i]! : 'plain', type,
-          menAtDawn: men, men, morale: 90, at: places[i]!, to: null, done: 0, task: { kind: 'hold', target: places[i]! },
-          orderedAt: -1, heldTicks: 6, fightTicks: 0, opened: false, odds: 1, lastFightTick: -9, wonAt: -99, fled: false,
-          ownRiderHome: true, withdrawalsIgnored: 0, onOwnAccount: false, told: new Set(), topicCount: {}, letters: 0, arrivedAt: 0, routedFoes: [],
-        });
+        const officer = side === 'blue' && !balance.plainOfficers?.includes(officers[i]!) ? officers[i]! : 'plain';
+        add(`${side === 'blue' ? 'b' : 'r'}${i + 1}`, side, officer, type, Math.round(balance.men[type] * factors[i]! * level), places[i]!);
       });
     }
     const keys = Object.fromEntries(KEYS.map((k) => [k, { holder: k === 'mill' ? ('blue' as Side) : k === 'abbey' ? ('red' as Side) : null, since: 0 }]));
@@ -180,7 +187,7 @@ export class Battle {
       events: t.events, commands: this.commands, enemyCommands: this.#enemyCommands,
       outcome: this.#result.outcome, reason: this.#result.reason,
       finalKeys: { blue: keysHeld(t, 'blue'), red: keysHeld(t, 'red') },
-      routed: { blue: 5 - alive(t, 'blue').length, red: 5 - alive(t, 'red').length },
+      routed: { blue: fledCount(t, 'blue'), red: fledCount(t, 'red') },
     });
   }
 
@@ -423,7 +430,7 @@ export class Battle {
 
   #checkEnd(): void {
     const t = this.#truth, b = this.balance;
-    const routed = { blue: 5 - alive(t, 'blue').length, red: 5 - alive(t, 'red').length };
+    const routed = { blue: fledCount(t, 'blue'), red: fledCount(t, 'red') };
     const lost = { blue: routed.blue >= b.routedUnitsToLose, red: routed.red >= b.routedUnitsToLose };
     if (t.hq.blue.enemyTicks >= b.hqCaptureTicks) {
       t.events.push({ tick: t.tick, type: 'hqLost', side: 'blue' });

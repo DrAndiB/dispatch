@@ -39,9 +39,9 @@ export function replayHtml(r: Recording, b: Balance, s: ReplayState, gaps: Gap[]
     <div class="scrub"><button class="round" data-do="play">${say(s.playing ? 'app/pause' : 'app/play')}</button>
       <input type="range" id="slider" min="0" max="${r.truth.length - 1}" value="${s.tick}" aria-label="${say('app/whatHappened')}"/></div>
     <section class="gaps"><h2>${say(gaps.length ? 'app/gapsTitle' : 'app/noGaps')}</h2>
-      ${gaps.map((g) => `<button class="gap" data-do="jump" data-tick="${g.tick}">${gapText(g, r, b)}</button>`).join('')}</section>
+      ${gaps.map((g) => `<button class="gap" data-do="jump" data-tick="${g.tick}" data-gap="${g.type}"${'unit' in g ? ` data-unit="${g.unit}"` : ''}>${gapText(g, r, b)}</button>`).join('')}</section>
     <footer class="row"><button data-do="home">${say('app/home')}</button><button data-do="copyLog">${say('app/copyLog')}</button><button class="primary" data-do="new">${say('app/again')}</button></footer>
-    <div id="logbox"></div></div>`;
+    <div id="logbox"></div><div id="coach"></div></div>`;
 }
 export function twinHtml(r: Recording, b: Balance, tick: number): string {
   const belief = r.beliefs[Math.min(Math.floor(tick / TICKS_PER_TURN), r.beliefs.length - 1)]!;

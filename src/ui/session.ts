@@ -4,10 +4,11 @@ import { NORMAL, TICKS_PER_TURN } from '../engine/config.ts';
 import { quill } from '../engine/quill.ts';
 import { topGaps } from '../engine/replay.ts';
 import type { Belief, Command, Order, Route } from '../engine/types.ts';
+import { guideBattle } from './guide.ts';
 
 /** Raise this whenever rules or balancing change: older saves and logs can't be replayed with the new rules. */
 export const RULES_VERSION = 1;
-const SAVE = 'dispatch.save', LOG = 'dispatch.log';
+const SAVE = 'dispatch.save', GUIDE = 'dispatch.guide', LOG = 'dispatch.log', SEEN = 'dispatch.seen';
 
 interface Save {
   rules: number;
@@ -18,6 +19,8 @@ interface Save {
   seconds: number;
   /** what was open on the screen, so that an interrupted order is not lost */
   screen?: unknown;
+  /** step of the guided first battle */
+  step?: number;
 }
 export interface LogEntry {
   rules: number;
@@ -47,31 +50,35 @@ export class Session {
   unread: string[] = [];
   seconds = 0;
   screen: unknown = null;
+  step = 0;
+  readonly guided: boolean;
   #view: Belief;
 
-  private constructor(seed: string) {
-    this.battle = new Battle(seed, quill, NORMAL);
+  private constructor(seed: string | null) {
+    this.guided = seed === null;
+    this.battle = seed === null ? guideBattle() : new Battle(seed, quill, NORMAL);
     this.#view = this.battle.view;
   }
-  static start(): Session {
-    const s = new Session(`${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`);
+  /** The guided battle has its own place in the memory, so it never overwrites a real one. */
+  static start(guided = false): Session {
+    const s = new Session(guided ? null : `${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`);
     s.unread = s.view.letters.map((l) => l.letter.id);
     s.save();
     return s;
   }
-  static resume(): Session | null {
-    const d = read<Save>(SAVE);
+  static resume(guided = false): Session | null {
+    const d = read<Save>(guided ? GUIDE : SAVE);
     if (!d || d.rules !== RULES_VERSION) return null;
     try {
-      const s = new Session(d.seed);
+      const s = new Session(guided ? null : d.seed);
       for (const c of d.commands) s.battle.advance(c);
       s.#view = s.battle.view;
-      Object.assign(s, { draft: d.draft, unread: d.unread, seconds: d.seconds, screen: d.screen });
+      Object.assign(s, { draft: d.draft, unread: d.unread, seconds: d.seconds, screen: d.screen, step: d.step ?? 0 });
       return s;
     } catch { return null; }
   }
-  static exists(): boolean {
-    return read<Save>(SAVE)?.rules === RULES_VERSION;
+  static exists(guided = false): boolean {
+    return read<Save>(guided ? GUIDE : SAVE)?.rules === RULES_VERSION;
   }
   get view(): Belief {
     return this.#view;
@@ -83,7 +90,7 @@ export class Session {
     return this.battle.turn === 0;
   }
   get turnsLeft(): number {
-    return NORMAL.turns - this.battle.turn;
+    return this.battle.balance.turns - this.battle.turn;
   }
   get freeRiders(): number {
     return this.view.riders.filter((r) => !r.out).length - (this.dawn ? 0 : this.draft.orders.length);
@@ -108,18 +115,28 @@ export class Session {
     const fresh = v.letters.filter((l) => l.arrivedAt > before.now).map((l) => l.letter.id);
     const orders = v.capturedOrders.filter((l) => l.arrivedAt > before.now).map((l) => l.order.id);
     this.unread.push(...fresh, ...orders);
-    if (this.battle.over) this.#log();
+    if (this.battle.over) {
+      if (this.guided) Session.clear(true);
+      else this.#log();
+    }
     else this.save();
     const dirs = (b: Belief): string => [...new Set(b.guns.filter((g) => g.tick > b.now - TICKS_PER_TURN).map((g) => g.dir))].sort().join();
     return fresh.length + orders.length > 0 || (v.hqThreatened && !before.hqThreatened) || (dirs(v) !== '' && dirs(v) !== dirs(before));
   }
   save(): void {
     if (this.battle.over) return;
-    const d: Save = { rules: RULES_VERSION, seed: this.battle.seed, commands: this.battle.commands, draft: this.draft, unread: this.unread, seconds: this.seconds, screen: this.screen };
-    write(SAVE, d);
+    const d: Save = { rules: RULES_VERSION, seed: this.battle.seed, commands: this.battle.commands, draft: this.draft, unread: this.unread, seconds: this.seconds, screen: this.screen, ...(this.guided ? { step: this.step } : {}) };
+    write(this.guided ? GUIDE : SAVE, d);
   }
-  static clear(): void {
-    localStorage.removeItem(SAVE);
+  static clear(guided = false): void {
+    try { localStorage.removeItem(guided ? GUIDE : SAVE); } catch { /* blocked: nothing was saved */ }
+  }
+  /** Lessons and tips that need not be shown again. */
+  static seen(what: string): boolean {
+    return (read<string[]>(SEEN) ?? []).includes(what);
+  }
+  static markSeen(what: string): void {
+    if (!Session.seen(what)) write(SEEN, [...(read<string[]>(SEEN) ?? []), what]);
   }
   #log(): void {
     const r: Recording = this.battle.recording();

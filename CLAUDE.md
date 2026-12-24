@@ -11,6 +11,7 @@ Design: `docs/design.md`. Why things are as they are: `docs/decisions.md`. Read 
 - `node tools/ablation.ts 400`: which part of the information wins battles; `node tools/losses.ts`: where riders are lost
 - `node tools/play-text.ts seed orders.txt`: play a battle in the terminal with only what the player may know
 - `npm run build`, then `npx vite preview --port 4173` and `npm run play -- http://127.0.0.1:4173/ run1`: plays a full battle by tapping (uses Edge), screenshots in `out/run1`
+- `node tools/play-lesson.ts http://127.0.0.1:4173/ lesson1`: plays the guided first battle by tapping what is highlighted
 - A push to `main` builds the APK on GitHub and replaces the `android-preview` release
 
 ## Architecture rules
@@ -21,6 +22,7 @@ Design: `docs/design.md`. Why things are as they are: `docs/decisions.md`. Read 
 - Same seed and same commands give the same battle. Random numbers come from named streams in `rng.ts`, never from `Math.random`.
 - All balancing values are in `src/engine/config.ts`. All words are in `src/text/*.json`.
 - A letter may differ from the truth only through the officer's character, and its wording must carry a clue. A new officer needs a case in `tests/officers.test.ts` and `tests/fairness.test.ts`.
+- The guided battle (`src/ui/guide.ts`) quotes times and numbers from its fixed battle. If `tests/guide.test.ts` fails after a rule change, fix the story or the texts, not the test.
 - Raise `RULES_VERSION` in `src/ui/session.ts` whenever rules or balancing change after a release. Saves and logs are seed plus commands and only replay under the same rules.
 
 ## Conventions

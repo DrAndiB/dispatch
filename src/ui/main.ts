@@ -3,7 +3,8 @@ import { NORMAL, TICKS_PER_TURN } from '../engine/config.ts';
 import type { Recording } from '../engine/battle.ts';
 import type { PlaceId } from '../engine/map.ts';
 import type { Belief, Condition, Order, OrderKind, Route } from '../engine/types.ts';
-import { lookup, ui } from '../text/render.ts';
+import { say } from '../text/render.ts';
+import { STEPS, tipFor, type Step } from './guide.ts';
 import { riderFigure } from './map-view.ts';
 import { T, battleHtml, btn, clock, guessKind, riderSpot, type Mode, type Slot } from './panels.ts';
 import { replayHtml, topGaps, twinHtml, type ReplayState } from './replay-view.ts';
@@ -14,15 +15,20 @@ let session: Session | null = null;
 let mode: Mode = { type: 'idle' };
 let animating: { stop: () => void } | null = null;
 let replay: { r: Recording; state: ReplayState; timer?: number } | null = null;
+/** step of the guided first battle, null in a real one */
+let guide: number | null = null;
 
 function home(): string {
   const log = Session.log(), saved = Session.exists();
   const won = log.filter((l) => l.outcome === 'victory').length;
+  const known = Session.seen('guide') || log.length > 0;
+  const lesson = btn('guide', T(Session.exists(true) ? 'guideContinue' : 'guide'), known ? 'big' : 'primary big');
   return `<div class="screen home"><h1>${T('title')}</h1><p class="lead">${T('subtitle')}</p>
-    ${saved ? btn('continue', T('continue'), 'primary big') : ''}
-    ${btn('new', T('newBattle'), saved ? 'big' : 'primary big')}
+    ${known ? '' : `${lesson}<p class="hint">${T('guideInfo')}</p>`}
+    ${saved ? btn('continue', T('continue'), known ? 'primary big' : 'big') : ''}
+    ${btn('new', T('newBattle'), known && !saved ? 'primary big' : 'big')}
+    ${known ? lesson : ''}
     ${log.at(-1)?.rules === RULES_VERSION ? btn('lastReplay', T('lastReplay'), 'big') : ''}
-    <section><h2>${T('howTo')}</h2>${(lookup(ui, 'app/howToText') as string[]).map((p) => `<p>${p}</p>`).join('')}</section>
     ${log.length ? `<section><p>${T('played', { n: log.length, won })}</p>${btn('copyLog', T('copyLog'))}<div id="logbox"></div></section>` : ''}</div>`;
 }
 
@@ -30,10 +36,58 @@ function render(): void {
   if (replay) app.innerHTML = replayHtml(replay.r, NORMAL, replay.state, topGaps(replay.r));
   else if (session) {
     session.screen = mode;
+    session.step = guide ?? 0;
     session.save();
     app.innerHTML = battleHtml(session, mode);
   } else app.innerHTML = home();
+  coach();
 }
+/** The adjutant's box above the panel: a step of the lesson, or a tip that is shown only once. */
+function coach(): void {
+  const box = document.getElementById('coach');
+  for (const e of document.querySelectorAll('.tapme')) e.classList.remove('tapme');
+  app.classList.toggle('guided', guide !== null);
+  app.classList.toggle('noriders', guide !== null && !STEPS[guide]!.riders);
+  if (!box) return;
+  const show = (text: string, buttons: string): void => {
+    box.innerHTML = `<div class="coach"><p><b>${say('guide/adjutant')}:</b> ${text}</p>${buttons}</div>`;
+  };
+  if (guide === null) {
+    const tip = session && tipFor(session.view, mode, Session.seen);
+    if (tip) show(say(`tips/${tip}`), btn('tip', say('tips/gotIt'), 'small', { tip }));
+    else box.innerHTML = '';
+    return;
+  }
+  const step = STEPS[guide]!;
+  const last = guide === STEPS.length - 1;
+  const next = step.place || step.tap ? '' : btn(last ? 'new' : 'coach', say(last ? 'guide/real' : 'guide/next'), 'small primary');
+  show(say(`guide/${step.id}`), `<i style="width:${Math.round(((guide + 1) / STEPS.length) * 100)}%"></i>${next}`);
+  for (const p of step.marks ?? []) document.querySelector(`circle[data-place="${p}"]`)?.classList.add('tapme');
+  const goal = target(step);
+  goal?.classList.add('tapme');
+  if (replay) goal?.scrollIntoView({ block: 'center' });
+}
+const target = (s: Step): Element | null => (s.place ? document.querySelector(`circle[data-place="${s.place}"]`) : s.tap ? document.querySelector(s.tap) : null);
+/** In the lesson only the highlighted thing can be tapped. Returns whether this tap counts. */
+function allowed(el: HTMLElement): boolean {
+  if (guide === null) return true;
+  const step = STEPS[guide]!, free = ['coach', 'skipGuide', ...(replay ? ['play', 'jump', 'home', 'new'] : [])];
+  const goal = target(step);
+  // time has to pass first; the step is counted when the half hour is over
+  if (el === goal || el.dataset.do === 'coach') { if (!isTime(el)) guide = Math.min(guide + 1, STEPS.length - 1); }
+  else if (!free.includes(el.dataset.do ?? '')) {
+    goal?.classList.remove('tapme');
+    void (goal as HTMLElement | null)?.getBoundingClientRect();
+    goal?.classList.add('tapme');
+    return false;
+  }
+  return true;
+}
+const isTime = (el: HTMLElement): boolean => el.dataset.do === 'go' || el.dataset.do === 'wait';
+const endLesson = (): void => {
+  guide = null;
+  Session.markSeen('guide');
+};
 function openUnread(): void {
   if (!session?.unread.length) return;
   mode = { type: 'letters', ids: session.unread, i: 0 };
@@ -76,11 +130,13 @@ async function go(untilNews: boolean): Promise<void> {
     const news = s.advance();
     await animate(before, s.view, untilNews ? 900 : 1500);
     if (s.battle.over) {
+      if (guide !== null) { guide++; Session.markSeen('guide'); }
       showReplay(s.battle.recording());
       return;
     }
     if (!untilNews || news) break;
   }
+  if (guide !== null) guide++;
   openUnread();
   render();
 }
@@ -163,19 +219,29 @@ async function copyLog(): Promise<void> {
 function act(d: DOMStringMap): void {
   const s = session;
   switch (d.do) {
-    case 'new': stopReplay(); session = Session.start(); mode = { type: 'idle' }; openUnread(); break;
+    case 'new': endLesson(); stopReplay(); session = Session.start(); mode = { type: 'idle' }; openUnread(); break;
+    case 'guide': {
+      session = Session.resume(true) ?? Session.start(true);
+      guide = session.step;
+      mode = (session.screen as Mode | null) ?? { type: 'idle' };
+      break;
+    }
+    case 'skipGuide': endLesson(); stopReplay(); Session.clear(true); session = null; break;
+    case 'coach': break;
+    case 'tip': Session.markSeen(d.tip!); break;
     case 'continue': session = Session.resume(); mode = (session?.screen as Mode | null) ?? { type: 'idle' }; break;
     case 'lastReplay': {
       const r = Session.last();
       if (r) showReplay(r);
       return;
     }
-    case 'home': stopReplay(); session = null; break;
+    case 'home': if (guide !== null) endLesson(); stopReplay(); session = null; break;
     case 'copyLog': void copyLog(); return;
     case 'play': play(!replay!.state.playing); return;
     case 'jump':
       play(false);
       scrubTo(Number(d.tick));
+      coach();
       document.getElementById('twin')!.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     case 'go': void go(false); return;
@@ -239,7 +305,7 @@ app.addEventListener('click', (e) => {
     return;
   }
   const el = (e.target as Element).closest<HTMLElement>('[data-do],[data-place]');
-  if (!el || (el as HTMLButtonElement).disabled) return;
+  if (!el || (el as HTMLButtonElement).disabled || !allowed(el)) return;
   if (el.dataset.place) {
     if (!session) return;
     tapPlace(el.dataset.place);

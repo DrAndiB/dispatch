@@ -82,8 +82,8 @@ export function battleHtml(s: Session, mode: Mode): string {
   const held = (side: 'blue' | 'red'): number => KEYS.filter((k) => v.keys[k]!.holder === side).length;
   const mine = held('blue'), theirs = held('red');
   return `<div class="screen battle"><header class="top"><strong id="clock">${clock(v.now)}</strong><span>${left === 1 ? T('lastTurn') : T('turnsLeft', { n: left })}</span>
-      <span class="score"><b class="blue">${mine}</b><b class="nobody">${3 - mine - theirs}</b><b class="red">${theirs}</b></span></header>
-    <div class="mapbox">${mapSvg(mapData(s, mode))}</div><div class="panel" id="panel">${panel(s, mode)}</div></div>`;
+      ${s.guided ? btn('skipGuide', say('guide/skip'), 'plain') : ''}<span class="score"><b class="blue">${mine}</b><b class="nobody">${3 - mine - theirs}</b><b class="red">${theirs}</b></span></header>
+    <div class="mapbox">${mapSvg(mapData(s, mode))}</div><div id="coach"></div><div class="panel" id="panel">${panel(s, mode)}</div></div>`;
 }
 function panel(s: Session, mode: Mode): string {
   switch (mode.type) {
@@ -106,7 +106,7 @@ function idlePanel(s: Session): string {
     dirs.length ? `<p class="guns">${T('guns', { dirs: dirs.join(' and ') })}</p>` : '',
     routed ? `<p>${T('enemyRouted', { n: routed })}</p>` : '',
     v.hqMovingTo ? `<p>${T('hqMoving', { place: placeName(v.hqMovingTo) })}</p>` : '',
-    s.dawn ? `<p>${T('dawn')}</p>` : '',
+    s.dawn ? `<p class="hint">${T('dawn')}</p>` : '',
     !n && !s.draft.moveHq ? `<p class="hint">${T('idle')}</p>` : '',
   ].join('');
   const drafts = s.draft.orders.map(({ order }, i) => {

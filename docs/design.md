@@ -81,6 +81,13 @@ Marshal Quill: cautious in the morning, bolder towards evening, believes every c
 4. The enemy commander decides only on what its own riders delivered.
 5. The replay explains every defeat.
 
+## Learning the game
+
+- **Guided first battle** instead of rules to read: 27 short steps with the adjutant. Real rules, but a fixed line-up (three regiments per side), a shorter day and a fixed enemy plan, so each step knows what has happened. Only the highlighted thing can be tapped, options not explained yet are hidden, and it can be ended at any time
+- Its story: Trautz and Lindqvist count the same regiment. Pell takes Stone Bridge and goes silent while the guns are heard. Lindqvist is sent by rider to help. Pell writes again only once there is good news. The replay shows what Pell kept quiet
+- **One-time tips** in real battles for everything the lesson leaves out: conditions, headquarters, captured letters, overdue riders, false orders, fled regiments
+- The lesson gives away the characters of Trautz, Lindqvist and Pell. Orlando and Wren are left to discover
+
 ## Ending
 
 Result with its cause, replay with truth and player's map side by side, slider, and the three most important gaps between belief and reality. Newspapers from both sides, both reporting a victory *(later)*.
@@ -99,4 +106,4 @@ Custom mode: length of day, riders, risk, distortion, commander.
 
 ## Other parts still to come
 
-Visual direction (phase 2, three mockups, one a staff map with pencil and wax seals), sound, tutorial inside the first battle, German texts, development-only edit mode for texts with JSON export, app icon.
+Visual direction (phase 2, three mockups, one a staff map with pencil and wax seals), sound, German texts, development-only edit mode for texts with JSON export, app icon.

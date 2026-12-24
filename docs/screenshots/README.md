@@ -1,5 +1,11 @@
 # Phase 1 in pictures
 
+The guided first battle:
+
+| The start | Two counts, one regiment | Silence and guns | The first rider |
+|---|---|---|---|
+| ![The start](lesson-1.png) | ![Two counts](lesson-2.png) | ![Silence and guns](lesson-3.png) | ![The first rider](lesson-4.png) |
+
 From one full battle, played by tapping through the interface at phone size (360 × 780).
 
 | A letter at dawn | Orders and riders |

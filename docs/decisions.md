@@ -96,10 +96,20 @@ Final rules, seeds never used for tuning (`phase1b`), 2,000 battles per player:
 - Where more than two regiments met they covered each other. The enemy now gets a row of its own.
 - The order panel hid the road choice and the false order below the edge.
 
+## Guided first battle (after the user's first impression)
+
+The user found the game complicated and asked for an interactive tutorial instead of the text on the start page. It was planned for phase 3 and brought forward, because a game that isn't understood can't be judged.
+
+- **A real battle with a fixed line-up**, not a slideshow: `tests/guide.test.ts` plays it and checks every fact the adjutant mentions. If a rule change breaks the story, the test fails.
+- **It teaches doubt first, controls second**: two counts of one regiment, then silence plus guns.
+- **It reveals three of the five characters.** Without that, a beginner can't see what the letters are about.
+- The rarer options are not in the lesson but come as one-time tips.
+- Rules and balancing of normal battles are unchanged (40 battles compared before and after, identical), so the measurements above still hold.
+
 ## Name
 
 *Dispatch* is already a well-known game (AdHoc Studio). The repository keeps the name, the title is open until phase 2. Ideas: "Yours in Haste", "I Regret the Delay". Officer names haven't been checked one by one.
 
 ## Left for phase 3
 
-Generated maps, remaining officers and commanders, enemy deception, Easy and Hard and Custom, newspapers, sound, tutorial, German, and the development-only edit mode for texts with JSON export.
+Generated maps, remaining officers and commanders, enemy deception, Easy and Hard and Custom, newspapers, sound, German, and the development-only edit mode for texts with JSON export.

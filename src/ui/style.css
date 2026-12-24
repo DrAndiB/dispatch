@@ -145,3 +145,18 @@ marker path { fill: var(--blue); }
 .target { fill: transparent; }
 .target.choosing { stroke: var(--accent); stroke-width: .4; stroke-dasharray: 1.2 1.2; opacity: .7; }
 .target.marked { stroke: var(--accent); stroke-width: 1; opacity: 1; }
+
+.coach { background: #fff6d8; border-top: 2px solid var(--accent); padding: 8px 12px; font-size: 15.5px; line-height: 1.38; }
+.coach p { margin: 0; }
+.coach { position: relative; }
+.coach i { position: absolute; left: 0; top: -2px; height: 4px; background: #d97a10; }
+.top .plain { margin-left: auto; }
+.guided .score { margin-left: 0; }
+.coach > .small { display: block; margin: 6px 0 0 auto; min-width: 96px; font-size: 15px; }
+button.plain { background: none; border: 0; padding: 0; min-height: 40px; font-size: 13px; color: var(--soft); text-decoration: underline; }
+.replay #coach { position: sticky; bottom: 0; margin: 10px -10px -24px; }
+button.tapme { animation: tapme 1.3s ease-in-out infinite; }
+circle.tapme { stroke: var(--accent); stroke-width: 1.4; opacity: 1; animation: ring 1.3s ease-in-out infinite; }
+@keyframes tapme { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 122, 16, .9); } 50% { box-shadow: 0 0 0 6px rgba(217, 122, 16, .45); } }
+@keyframes ring { 0%, 100% { stroke: var(--accent); fill: rgba(217, 122, 16, 0); } 50% { stroke: #d97a10; fill: rgba(217, 122, 16, .28); } }
+.guided .conds, .guided .routes .decoy, .guided [data-do="hq"], .guided .notes .hint, .noriders .riders { display: none; }

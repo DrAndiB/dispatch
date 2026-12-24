@@ -35,9 +35,21 @@ const audit = async (where: string): Promise<void> => {
   });
   for (const b of bad) problems.push(`${where}: ${b}`);
 };
+const tips: string[] = [];
+/** Tips appear once, when they matter. */
+async function readTips(): Promise<void> {
+  while (await has('.coach [data-do="tip"]')) {
+    const tip = (await page.locator('.coach [data-do="tip"]').getAttribute('data-tip'))!;
+    if (tips.includes(tip)) { problems.push(`tip shown twice: ${tip}`); return; }
+    tips.push(tip);
+    await shot(`tip-${tip}`);
+    await tap('.coach [data-do="tip"]');
+  }
+}
 async function readLetters(name?: string): Promise<number> {
   let n = 0;
   while (await has('[data-do="nextLetter"]')) {
+    await readTips();
     if (name && n === 0) { await shot(name); await audit(name); }
     await tap('[data-do="nextLetter"]');
     n++;
@@ -61,6 +73,7 @@ async function orderFor(officer: string, target: string, opts: { cond?: boolean;
   if (await has('[data-do="unit"]')) await page.locator('[data-do="unit"]', { hasText: officer }).first().tap();
   if (!(await has('[data-do="give"]'))) { if (await has('[data-do="cancel"]')) await tap('[data-do="cancel"]'); return false; }
   await place(target);
+  await readTips();
   if (opts.cond) {
     await tap('[data-do="cond"][data-c="attacked"]');
     await place('tollhouse');
@@ -93,6 +106,7 @@ let turns = 1, letters = dawn, orders = 4, reloaded = false;
 while (!(await has('.replay'))) {
   letters += await readLetters(turns === 3 ? 'letter' : undefined);
   if (await has('.replay')) break;
+  await readTips();
   if (turns === 3) { await shot('midday'); await audit('midday'); }
   if (turns === 4) {
     // an interrupted order must survive closing the app
@@ -115,7 +129,7 @@ while (!(await has('.replay'))) {
     if (ok) orders++;
   }
   if (turns === 6) { await shot('riders-ready'); await audit('riders ready'); }
-  if (turns === 7) { await tap('[data-do="hq"]'); await place('tollhouse'); await shot('headquarters'); await tap('[data-do="hqGo"]'); }
+  if (turns === 7) { await tap('[data-do="hq"]'); await readTips(); await place('tollhouse'); await shot('headquarters'); await tap('[data-do="hqGo"]'); }
   await tap(turns % 4 === 3 && (await has('[data-do="wait"]')) ? '[data-do="wait"]' : '[data-do="go"]');
   await settle();
   turns++;
@@ -134,7 +148,7 @@ const full = await page.locator('.replay').innerText();
 await tap('[data-do="home"]');
 await shot('home-after');
 if (!(await has('[data-do="lastReplay"]'))) problems.push('no replay of the last battle on the start page');
-console.log(`rounds of tapping ${turns}, letters read ${letters}, orders given ${orders}, continued after reload: ${reloaded}`);
+console.log(`rounds of tapping ${turns}, letters read ${letters}, orders given ${orders}, continued after reload: ${reloaded}, tips: ${tips.join(', ')}`);
 console.log(full.split('\n').filter((l) => l.trim()).slice(0, 12).join('\n'));
 console.log(problems.length ? `PROBLEMS\n${[...new Set(problems)].join('\n')}` : 'no problems found');
 await browser.close();
