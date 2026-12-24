@@ -144,7 +144,7 @@ export interface Belief {
   keys: Record<PlaceId, KeyBelief>;
   riders: RiderBelief[];
   sent: SentOrder[];
-  letters: { arrivedAt: number; letter: Letter; captured?: boolean }[];
+  letters: { arrivedAt: number; letter: Letter; captured?: boolean; unitType?: UnitType }[];
   capturedOrders: { arrivedAt: number; order: Order; by: UnitId; unitType: UnitType }[];
   guns: { tick: number; dir: Direction }[];
   enemyHq?: { place: PlaceId; asOf: number };

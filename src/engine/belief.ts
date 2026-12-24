@@ -86,9 +86,15 @@ export function applyDelivery(b: Belief, d: Delivery): void {
   const c = letter.claims;
   if (d.type === 'capturedLetter') {
     // an enemy officer writing about their own regiment
-    b.letters.push({ arrivedAt: d.tick, letter, captured: true });
+    b.letters.push({ arrivedAt: d.tick, letter, captured: true, unitType: d.unitType });
     if (c.place && c.state !== 'fled') {
       b.sightings = b.sightings.filter((s) => !(s.by === 'captured' && s.letterId?.startsWith(letter.unit + ':')));
+      // it is probably a regiment already on the map, so it must not appear twice
+      const same = b.sightings.filter((s) => s.place === c.place && s.type === d.unitType);
+      if (same.some((s) => s.asOf > letter.observedAt) || knownEmpty(b, c.place, letter.observedAt)) return;
+      const off = (s: { men: number }): number => Math.abs(s.men - (c.men ?? 0));
+      const twin = same.sort((x, y) => off(x) - off(y))[0];
+      b.sightings = b.sightings.filter((s) => s !== twin);
       b.sightings.push({
         place: c.place, type: d.unitType, men: c.men ?? 0, asOf: letter.observedAt, heardAt: d.tick, by: 'captured', letterId: letter.id,
       });
@@ -118,7 +124,10 @@ export function applyDelivery(b: Belief, d: Delivery): void {
     // and the newest letter about a place replaces everybody's older news from there
     const places = c.enemies.map((e) => e.place);
     b.sightings = b.sightings.filter((s) => s.by !== letter.unit && !(places.includes(s.place) && s.asOf <= letter.observedAt));
-    for (const e of c.enemies) b.sightings.push({ ...e, asOf: letter.observedAt, heardAt: d.tick, by: letter.unit, letterId: letter.id });
+    // a letter that arrives late adds nothing where somebody has looked since
+    const late = (p: PlaceId): boolean => b.sightings.some((s) => s.place === p && s.asOf > letter.observedAt) || knownEmpty(b, p, letter.observedAt);
+    const news = c.enemies.filter((e) => !late(e.place));
+    for (const e of news) b.sightings.push({ ...e, asOf: letter.observedAt, heardAt: d.tick, by: letter.unit, letterId: letter.id });
   }
   for (const p of c.clear) noteEmpty(b, p, letter.observedAt, letter.unit);
   for (const e of c.enemies) if (!c.fought.includes(e.place)) noteKey(b, e.place, enemy, letter.observedAt);
@@ -133,6 +142,7 @@ export function applyDelivery(b: Belief, d: Delivery): void {
   }
 }
 
+const knownEmpty = (b: Belief, place: PlaceId, since: number): boolean => (b.empties[place]?.asOf ?? -Infinity) > since;
 function noteEmpty(b: Belief, place: PlaceId, asOf: number, by: UnitId | 'eye'): void {
   b.sightings = b.sightings.filter((s) => s.place !== place || s.asOf > asOf);
   const e = b.empties[place];

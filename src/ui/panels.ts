@@ -219,7 +219,7 @@ function letterCard(s: Session, id: string): string {
   }
   const l = v.letters.find((x) => x.letter.id === id);
   if (!l) return '';
-  const type = v.units[l.letter.unit]?.type ?? v.sightings.find((x) => x.letterId === id)?.type;
+  const type = v.units[l.letter.unit]?.type ?? l.unitType;
   const t = letterText(l.letter, NORMAL, seed, type);
   return `<article class="letter ${l.captured ? 'captured' : ''}">${l.captured ? `<h4>${T('capturedFrom')}</h4>` : ''}<h3>${esc(t.heading)}</h3><p>${esc(t.body)}</p>
     <p class="foot">${t.footer}</p><p class="sign">${t.signature}</p><small>${T('arrived', { time: clock(l.arrivedAt) })}</small></article>`;

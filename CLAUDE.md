@@ -9,6 +9,7 @@ Design: `docs/design.md`. Why things are as they are: `docs/decisions.md`. Read 
 - `npm test`: rule tests, about a minute
 - `npm run sim -- 1000 trusting sceptical`: computer players; `SIM_SEEDS=name` picks a seed set, `SIM_SET='{"riders":5}'` overrides balancing values
 - `node tools/ablation.ts 400`: which part of the information wins battles; `node tools/losses.ts`: where riders are lost
+- `node tools/play-text.ts seed orders.txt`: play a battle in the terminal with only what the player may know
 - `npm run build`, then `npx vite preview --port 4173` and `npm run play -- http://127.0.0.1:4173/ run1`: plays a full battle by tapping (uses Edge), screenshots in `out/run1`
 - A push to `main` builds the APK on GitHub and replaces the `android-preview` release
 
