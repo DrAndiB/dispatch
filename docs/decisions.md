@@ -1,5 +1,17 @@
 # Decisions
 
+## Parked on 2026-12-25, after phase 1
+
+The user played it with the guided first battle and couldn't get into it: "Feels like I would need a notepad next to me."
+
+The measurements only showed that careful reading *wins* more often. They said nothing about whether it is pleasant to do. The game asks the player to remember who wrote what, when, and what was ordered, and to compare it all in the head.
+
+If it is ever picked up again, start there, not with phase 2:
+
+- The game keeps the notes: per regiment what was said, by whom, how old it is and what contradicts it (planned only for Easy so far).
+- Fewer things to keep in mind: three regiments per side as in the guided battle, a shorter day.
+- Test that with the user before building anything else.
+
 What was decided and why, newest phase last. Percentages are battles won by computer players on Normal against Marshal Quill.
 
 ## Agreed with the user before phase 1

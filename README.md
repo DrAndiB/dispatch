@@ -1,5 +1,7 @@
 # Dispatch (working title)
 
+*Parked since 25 December 2026 after phase 1. The test build still works; nothing further is planned for now.*
+
 A strategy game for Android phones about commanding an army by courier. The map shows reports, not facts: every piece stands where somebody last said it was, and that somebody has a character.
 
 Phase 1 is a playable test of the core with one map, five officers and a plain interface. It works offline and has no ads, accounts or purchases.

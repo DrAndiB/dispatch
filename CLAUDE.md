@@ -1,5 +1,7 @@
 # Dispatch (working title)
 
+**Parked since 2026-12-25.** Read the first section of `docs/decisions.md` before continuing.
+
 Phone strategy game: the player commands an army for one day and sees only the letters about it.
 Design: `docs/design.md`. Why things are as they are: `docs/decisions.md`. Read both before changing rules.
 
